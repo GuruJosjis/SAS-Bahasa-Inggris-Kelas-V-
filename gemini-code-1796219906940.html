@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SAS Ganjil - Bahasa Inggris Kelas V | SD Negeri Gajah 1</title>
+    <style>
+        :root {
+            --primary: #0066b2;
+            --primary-dark: #00447c;
+            --secondary: #00a8e8;
+            --bg-light: #f0f6fc;
+            --text-dark: #1e293b;
+            --white: #ffffff;
+            --success: #16a34a;
+            --warning: #f59e0b;
+            --danger: #dc2626;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* BANNER AWAL */
+        .hero-banner {
+            background: linear-gradient(135deg, #e0f2fe 0%, #ffffff 50%, #bae6fd 100%);
+            border-bottom: 4px solid var(--primary);
+            padding: 22px 15px;
+            box-shadow: 0 4px 12px rgba(0, 102, 178, 0.1);
+        }
+
+        .banner-content {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            flex-wrap: wrap;
+            text-align: center;
+        }
+
+        .logo-box {
+            width: 95px;
+            height: 95px;
+            flex-shrink: 0;
+        }
+
+        .banner-text {
+            text-align: left;
+        }
+
+        @media (max-width: 600px) {
+            .banner-text {
+                text-align: center;
+            }
+            .logo-box {
+                width: 85px;
+                height: 85px;
+            }
+        }
+
+        .banner-text h1 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #111827;
+            line-height: 1.2;
+        }
+
+        .banner-text h2 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 4px 0;
+        }
+
+        .banner-text h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #1f2937;
+        }
+
+        .banner-text p {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-top: 2px;
+        }
+
+        /* CONTAINER UTAMA */
+        .container {
+            max-width: 800px;
+            width: 100%;
+            margin: 18px auto;
+            padding: 0 14px;
+            flex: 1;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+            margin-bottom: 18px;
+        }
+
+        /* FORM LOGIN SISWA */
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--primary-dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 14px;
+            border: 2px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 16px; /* Mencegah auto-zoom di iOS/Android */
+            background: #fff;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .info-rules {
+            background: #eff6ff;
+            border-left: 4px solid var(--primary);
+            padding: 14px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 12px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            touch-action: manipulation;
+        }
+
+        .btn:active {
+            background: var(--primary-dark);
+            transform: scale(0.98);
+        }
+
+        .btn:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        .btn-success {
+            background: var(--success);
+        }
+
+        /* HEADER UJIAN STICKY */
+        .exam-header {
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            background: var(--primary-dark);
+            color: var(--white);
+            padding: 12px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .student-meta {
+            font-size: 0.85rem;
+        }
+        .student-meta strong {
+            display: block;
+            font-size: 0.95rem;
+        }
+
+        .timer-box {
+            background: #ef4444;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 1.05rem;
+            letter-spacing: 1px;
+        }
+
+        /* STYLING SOAL */
+        .section-title {
+            background: var(--primary);
+            color: var(--white);
+            padding: 12px 15px;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin: 22px 0 14px 0;
+            line-height: 1.4;
+        }
+
+        .question-card {
+            background: var(--white);
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            border: 1px solid #e2e8f0;
+        }
+
+        .q-number {
+            display: inline-block;
+            background: #e0f2fe;
+            color: var(--primary-dark);
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+        }
+
+        .q-text {
+            font-size: 1rem;
+            line-height: 1.5;
+            margin-bottom: 14px;
+            font-weight: 500;
+        }
+
+        .q-image {
+            margin: 8px 0 14px 0;
+            padding: 10px;
+            background: #f8fafc;
+            border-radius: 10px;
+            display: inline-block;
+            border: 1px solid #e2e8f0;
+        }
+
+        /* PILIHAN GANDA */
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            padding: 13px 14px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            cursor: pointer;
+            background: #ffffff;
+            touch-action: manipulation;
+        }
+
+        .option-item.selected {
+            background: #eff6ff;
+            border-color: var(--primary);
+            font-weight: 600;
+        }
+
+        .option-circle {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 2px solid #94a3b8;
+            margin-right: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .option-item.selected .option-circle {
+            border-color: var(--primary);
+            background: var(--primary);
+        }
+
+        .option-item.selected .option-circle::after {
+            content: "";
+            width: 8px;
+            height: 8px;
+            background: #fff;
+            border-radius: 50%;
+        }
+
+        /* ISIAN & URAIAN */
+        .input-short {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 16px;
+            background: #fff;
+        }
+
+        .input-short:focus, .input-essay:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .input-essay {
+            width: 100%;
+            min-height: 95px;
+            padding: 12px;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 16px;
+            resize: vertical;
+            background: #fff;
+        }
+
+        /* HALAMAN SELESAI */
+        .finish-box {
+            text-align: center;
+            padding: 28px 15px;
+        }
+
+        .check-circle {
+            width: 76px;
+            height: 76px;
+            background: #dcfce7;
+            color: var(--success);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.4rem;
+            margin: 0 auto 18px auto;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        .teacher-trigger {
+            cursor: pointer;
+            text-decoration: underline;
+            color: #94a3b8;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 0.85rem;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 8px;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        th {
+            background: var(--primary);
+            color: white;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER STICKY SAAT UJIAN BERLANGSUNG -->
+    <div id="examStickyHeader" class="exam-header hidden">
+        <div class="student-meta">
+            <strong id="displayStudentName">Nama Siswa</strong>
+            <span>No. Absen: <span id="displayStudentAbsen">-</span> | Kelas V</span>
+        </div>
+        <div class="timer-box" id="timerDisplay">90:00</div>
+    </div>
+
+    <!-- BANNER UTAMA -->
+    <div id="mainBanner" class="hero-banner">
+        <div class="banner-content">
+            <div class="logo-box">
+                <svg viewBox="0 0 200 220" width="100%" height="100%">
+                    <path d="M100 10 L190 45 L175 145 Q155 190 100 212 Q45 190 25 145 L10 45 Z" fill="#005a32" stroke="#000" stroke-width="3"/>
+                    <path d="M178 125 L175 145 Q155 190 100 212 Q45 190 25 145 L22 125 L100 155 Z" fill="#d9251d"/>
+                    <path d="M100 20 L180 51 L167 141 Q148 181 100 201 Q52 181 33 141 L20 51 Z" fill="#ffffff" stroke="#facc15" stroke-width="5"/>
+                    <polygon points="100,25 105,38 119,38 108,46 112,59 100,51 88,59 92,46 81,38 95,38" fill="#facc15" stroke="#000" stroke-width="1.5"/>
+                    <text x="42" y="82" font-size="11" font-weight="900" fill="#000" transform="rotate(-18 42,82)">NGORO</text>
+                    <text x="122" y="70" font-size="11" font-weight="900" fill="#000" transform="rotate(18 122,70)">JOMBANG</text>
+                    <path d="M55 145 A45 45 0 0 1 145 145 Z" fill="#005a32"/>
+                    <path d="M65 130 Q100 120 135 130 M58 140 Q100 132 142 140 M100 100 L100 145 M80 105 Q75 125 75 145 M120 105 Q125 125 125 145" stroke="#fff" stroke-width="2" fill="none"/>
+                    <circle cx="72" cy="96" r="8" fill="#d9251d"/>
+                    <path d="M62 106 Q60 135 88 145 Q73 128 75 106 Z" fill="#d9251d"/>
+                    <circle cx="128" cy="96" r="8" fill="#0088cc"/>
+                    <path d="M138 106 Q140 135 112 145 Q127 128 125 106 Z" fill="#0088cc"/>
+                    <rect x="94" y="95" width="12" height="50" fill="#111"/>
+                    <path d="M100 58 Q112 72 106 88 Q100 94 94 88 Q85 75 100 58 Z" fill="#d9251d"/>
+                    <path d="M50 140 L100 148 L150 140 L150 172 L100 180 L50 172 Z" fill="#fff" stroke="#000" stroke-width="2.5"/>
+                    <line x1="100" y1="148" x2="100" y2="180" stroke="#000" stroke-width="2.5"/>
+                    <path d="M132 135 L140 142 L112 170 L104 172 L106 164 Z" fill="#fff" stroke="#000" stroke-width="2"/>
+                </svg>
+            </div>
+            <div class="banner-text">
+                <h1>SUMATIF AKHIR SEMESTER GANJIL</h1>
+                <h2>BAHASA INGGRIS - KELAS V</h2>
+                <h3>SD NEGERI GAJAH 1 NGORO JOMBANG</h3>
+                <p>TAHUN PELAJARAN 2026/2027</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- HALAMAN 1: LOGIN IDENTITAS SISWA -->
+        <div id="loginScreen" class="card">
+            <h3 style="margin-bottom: 15px; color: var(--primary-dark);">Identitas Peserta Ujian</h3>
+            <div class="info-rules">
+                <strong>Petunjuk Pengerjaan:</strong>
+                <ul style="margin-left: 18px; margin-top: 5px;">
+                    <li>Mata Pelajaran: <strong>Bahasa Inggris (Kelas V)</strong></li>
+                    <li>Waktu Pengerjaan: <strong>90 Menit</strong></li>
+                    <li>Jumlah Soal: 15 Pilihan Ganda, 10 Isian Singkat, dan 5 Uraian.</li>
+                    <li>Isilah Nama Lengkap dan Nomor Absen dengan benar sebelum memulai.</li>
+                </ul>
+            </div>
+
+            <div class="form-group">
+                <label for="studentName">Nama Lengkap Siswa *</label>
+                <input type="text" id="studentName" class="form-control" placeholder="Ketik nama lengkap di sini..." autocomplete="off">
+            </div>
+
+            <div class="form-group">
+                <label for="studentAbsen">Nomor Absen *</label>
+                <input type="tel" id="studentAbsen" class="form-control" placeholder="Contoh: 12" autocomplete="off">
+            </div>
+
+            <button type="button" id="btnStartExam" class="btn">MULAI UJIAN SEKARANG</button>
+        </div>
+
+        <!-- HALAMAN 2: LEMBAR SOAL UJIAN -->
+        <div id="examScreen" class="hidden">
+            <div class="section-title">I. PILIHLAH SALAH SATU JAWABAN A, B, C, ATAU D YANG PALING BENAR!</div>
+            <div id="mcContainer"></div>
+
+            <div class="section-title">II. ISILAH TITIK-TITIK DI BAWAH INI DENGAN JAWABAN YANG BENAR!</div>
+            <div id="shortContainer"></div>
+
+            <div class="section-title">III. BACA SOAL DENGAN TELITI DAN JAWAB SECARA TERSTRUKTUR, DAN MENGGUNAKAN ARGUMEN YANG JELAS!</div>
+            <div id="essayContainer"></div>
+
+            <div class="card" style="text-align: center; margin-top: 25px;">
+                <p style="margin-bottom: 15px; font-weight: 600;">Pastikan semua soal telah diperiksa kembali sebelum mengirim jawaban.</p>
+                <button type="button" id="submitBtn" class="btn btn-success">KIRIM JAWABAN UJIAN</button>
+            </div>
+        </div>
+
+        <!-- HALAMAN 3: KONFIRMASI SELESAI (TANPA NILAI DI HP SISWA) -->
+        <div id="finishScreen" class="card finish-box hidden">
+            <div class="check-circle">✓</div>
+            <h2 style="color: var(--success); margin-bottom: 10px;">Jawaban Berhasil Dikirim!</h2>
+            <p style="font-size: 1.05rem; margin-bottom: 20px;">Terima kasih telah mengerjakan <strong>Sumatif Akhir Semester Ganjil - Bahasa Inggris</strong>.</p>
+            <div style="background: #f8fafc; padding: 15px; border-radius: 10px; border: 1px solid #e2e8f0; max-width: 400px; margin: 0 auto 20px auto; text-align: left;">
+                <p><strong>Nama:</strong> <span id="finishName"></span></p>
+                <p><strong>No. Absen:</strong> <span id="finishAbsen"></span></p>
+                <p><strong>Sekolah:</strong> SD Negeri Gajah 1</p>
+                <p><strong>Status Pengiriman:</strong> <span id="sheetStatus" style="font-weight: bold;">Mengirim ke Server...</span></p>
+            </div>
+            <p style="font-size: 0.9rem; color: #64748b;">Silakan tutup halaman ini atau serahkan HP kepada pengawas ujian.</p>
+        </div>
+
+        <!-- HALAMAN 4: REKAP CADANGAN LOKAL KHUSUS GURU -->
+        <div id="teacherPanel" class="card hidden">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                <h3 style="color: var(--primary-dark);">Rekap Cadangan Lokal - SD Negeri Gajah 1</h3>
+                <button type="button" class="btn" style="width: auto; padding: 8px 14px; font-size: 0.85rem;" onclick="closeTeacherPanel()">Tutup Panel</button>
+            </div>
+            <p style="font-size: 0.85rem; color: #64748b; margin-top: 5px;">Data utama otomatis masuk ke Google Sheets Anda. Tabel ini adalah cadangan di HP ini.</p>
+            
+            <div style="margin: 15px 0; display: flex; gap: 10px; flex-wrap: wrap;">
+                <button type="button" class="btn btn-success" style="width: auto; padding: 10px 15px; font-size: 0.9rem;" onclick="exportCSV()">Download Excel (CSV)</button>
+                <button type="button" class="btn" style="width: auto; padding: 10px 15px; font-size: 0.9rem; background: var(--danger);" onclick="clearRecords()">Hapus Data Lokal</button>
+            </div>
+
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr id="teacherTableHead"></tr>
+                    </thead>
+                    <tbody id="teacherTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026/2027 SD Negeri Gajah 1 Ngoro Jombang | <span class="teacher-trigger" onclick="openTeacherLogin()">Rekap Cadangan</span>
+    </footer>
+
+    <script>
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwqi11EMqQGNLlLH_WMhkX0pBwGKJksKapU1gmjcvM3x-yIzX3wfobGkE7OFxExZdAx/exec";
+
+        const mcQuestions = [
+            {
+                no: 1,
+                text: "Ice cream is mariyam's favorite food. The taste of ice cream is... (Es krim Adalah makanan favorit merry. Rasa dari es krim adalah ....)",
+                options: { A: "salty", B: "sweet", C: "sour", D: "bitter" },
+                answer: "B"
+            },
+            {
+                no: 2,
+                text: "The taste of limes are ... (Rasa dari jeruk nipis adalah ....)",
+                options: { A: "salty", B: "sour", C: "bitter", D: "sweet" },
+                answer: "B"
+            },
+            {
+                no: 3,
+                text: "(1) salt<br>(2) cheese<br>(3) lemon<br>(4) candy<br>Which foods taste are salty? (Makanan mana yang rasanya asin?)",
+                options: { A: "1 and 3", B: "1 and 2", C: "1 and 4", D: "2 and 4" },
+                answer: "B"
+            },
+            {
+                no: 4,
+                text: "Arrange the words into the right sentence! (Susunlah kata-kata ini menjadi kalimat yang benar!)<br><br><strong>is – sweet – mango – The</strong>",
+                options: { A: "The mango is sweet", B: "The mango sweet is", C: "The sweet mango is", D: "Mango is the sweet" },
+                answer: "A"
+            },
+            {
+                no: 5,
+                text: "Translate this sentence in Indonesia! (Artikan kalimat di bawah ini ke dalam Bahasa Indonesia!)<br><br><strong>Honey is sweet.</strong>",
+                options: { A: "Pisang rasanya manis", B: "Pepaya rasanya manis", C: "Madu rasanya manis", D: "Garam rasanya asin" },
+                answer: "C"
+            },
+            {
+                no: 6,
+                text: "Atia is hungry. He wants . . . of fried rice. (Atia lapar. Dia ingin ... nasi goreng)",
+                options: { A: "a scoop", B: "a bowl", C: "a piece", D: "a plate" },
+                answer: "D"
+            },
+            {
+                no: 7,
+                text: "Dida is thirsty. He wants a . . . of ice tea. (Dida haus. Dia ingin ... es teh)",
+                options: { A: "glass", B: "bottle", C: "cup", D: "bowl" },
+                answer: "A"
+            },
+            {
+                no: 8,
+                text: "Arrange this words into a good sentence! (Susunlah kata-kata ini menjadi kalimat yang tepat!)<br><strong>a bowl of – like – I – noodles</strong>",
+                options: { A: "Like I a bowl of noodles", B: "A bowl of noodles I like", C: "Noodles I like a bowl of", D: "I like a bowl of noodles" },
+                answer: "D"
+            },
+            {
+                no: 9,
+                text: "Look at the pictures! (Perhatikan Gambar ini!)<br>Is this a bottle of water? (Apakah ini sebotol air?)",
+                svg: `<svg width="70" height="90" viewBox="0 0 70 90"><rect x="27" y="5" width="16" height="8" rx="2" fill="#0284c7"/><path d="M22 15 L48 15 L52 30 L52 80 Q52 85 45 85 L25 85 Q18 85 18 80 L18 30 Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/><rect x="18" y="42" width="34" height="20" fill="#38bdf8"/></svg>`,
+                options: { A: "yes, it is not", B: "no, it is", C: "yes, it is", D: "no, it is" },
+                answer: "C"
+            },
+            {
+                no: 10,
+                text: "Is this a cup of tea? (Apakah ini secangkir teh?)",
+                svg: `<svg width="90" height="75" viewBox="0 0 90 75"><ellipse cx="42" cy="58" rx="35" ry="10" fill="#cbd5e1"/><path d="M20 22 L64 22 L58 52 Q56 58 42 58 Q28 58 26 52 Z" fill="#fff" stroke="#64748b" stroke-width="2"/><ellipse cx="42" cy="22" rx="22" ry="6" fill="#92400e"/><path d="M62 28 Q75 28 75 38 Q75 48 60 48" fill="none" stroke="#64748b" stroke-width="3"/></svg>`,
+                options: { A: "yes, it is", B: "No, it is", C: "No, it is not", D: "Yes, it is not" },
+                answer: "A"
+            },
+            {
+                no: 11,
+                text: "Cici : How much is a glass of this orange juice? (Berapa harga jus jeruk ini?)<br>Rudi : It is.... rupiahs",
+                svg: `<svg width="130" height="80" viewBox="0 0 130 80"><polygon points="15,15 45,15 40,70 20,70" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/><polygon points="17,28 43,28 40,70 20,70" fill="#f97316"/><rect x="52" y="25" width="72" height="28" rx="4" fill="#fef08a" stroke="#ca8a04"/><text x="56" y="43" font-size="11" font-weight="bold" fill="#854d0e">RP.2000,00</text></svg>`,
+                options: { A: "two thousand", B: "twenty thousand", C: "twenty", D: "two hundred" },
+                answer: "A"
+            },
+            {
+                no: 12,
+                text: "Arrange the words to a good sentences! (Susun huruf-huruf ini menjadi kalimat yang tepat!)<br><strong>a-of-is-juice - glass-watermelon-rupiahs - nine -thousand</strong>",
+                options: {
+                    A: "A glass of watermelon juice is nine thousand rupiahs",
+                    B: "A glass of watermelon juice nine thousand rupiahs is",
+                    C: "A glass of juice watermelon is nine thousand rupiahs",
+                    D: "A juice of watermelon glass is nine thousand rupiahs"
+                },
+                answer: "A"
+            },
+            {
+                no: 13,
+                text: "Danu has a . . . after eating spicy food. (Danu terkena ... setelah makan makanan yang pedas)",
+                options: { A: "Backache", B: "headache", C: "sore eyes", D: "stomachache" },
+                answer: "D"
+            },
+            {
+                no: 14,
+                text: "<strong>I have a headache.</strong> Arti dari kalimat tersebut adalah....",
+                options: { A: "Saya sakit batuk", B: "Saya saki kepala", C: "Saya sakit perut", D: "Saya sakit gigi" },
+                answer: "B"
+            },
+            {
+                no: 15,
+                text: "Does he catch a cold? (Apakah dia sakit demam?)",
+                svg: `<svg width="110" height="85" viewBox="0 0 110 85"><rect x="10" y="45" width="90" height="32" rx="6" fill="#93c5fd"/><circle cx="38" cy="35" r="14" fill="#fde68a"/><path d="M24 32 Q38 18 52 32" fill="#475569"/><rect x="28" y="40" width="20" height="6" rx="2" fill="#fff" stroke="#94a3b8"/><line x1="48" y1="43" x2="62" y2="38" stroke="#ef4444" stroke-width="2.5"/></svg>`,
+                options: { A: "No, He has not", B: "No, he does not", C: "Yes, he has", D: "Yes he does" },
+                answer: "D"
+            }
+        ];
+
+        const shortQuestions = [
+            { no: 16, text: "cakes are ....", keywords: ["sweet"] },
+            {
+                no: 17,
+                text: "She is eating ...",
+                svg: `<svg width="95" height="85" viewBox="0 0 95 85"><circle cx="35" cy="28" r="14" fill="#fde68a"/><path d="M20 26 Q35 10 50 26" fill="#1e293b"/><path d="M22 45 L48 45 L52 75 L18 75 Z" fill="#f472b6"/><circle cx="68" cy="35" r="10" fill="#f9a8d4"/><polygon points="62,43 74,43 68,62" fill="#d97706"/></svg>`,
+                keywords: ["ice cream", "an ice cream", "a cone of ice cream"]
+            },
+            {
+                no: 18,
+                text: "It is a ... of bakso",
+                svg: `<svg width="95" height="75" viewBox="0 0 95 75"><path d="M15 35 Q15 65 47 65 Q80 65 80 35 Z" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/><circle cx="36" cy="35" r="9" fill="#9ca3af"/><circle cx="56" cy="35" r="9" fill="#9ca3af"/><circle cx="46" cy="29" r="9" fill="#9ca3af"/></svg>`,
+                keywords: ["bowl"]
+            },
+            {
+                no: 19,
+                text: "Is this a glass of milk?",
+                svg: `<svg width="75" height="85" viewBox="0 0 75 85"><polygon points="20,15 55,15 50,75 25,75" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/><polygon points="22,28 53,28 50,75 25,75" fill="#ffffff"/></svg>`,
+                keywords: ["yes, it is", "yes it is", "yes"]
+            },
+            {
+                no: 20,
+                text: "is ... rupiahs",
+                svg: `<svg width="130" height="85" viewBox="0 0 130 85"><path d="M20 55 L60 55 L55 38 L40 38 L32 45 L20 48 Z" fill="#64748b"/><path d="M65 55 L105 55 L100 38 L85 38 L77 45 L65 48 Z" fill="#475569"/><rect x="30" y="62" width="70" height="18" rx="4" fill="#1e293b"/><text x="38" y="75" font-size="11" font-weight="bold" fill="#fff">Rp85.000</text></svg>`,
+                keywords: ["eighty five thousand", "eighty-five thousand"]
+            },
+            {
+                no: 21,
+                text: "It is ... rupiahs",
+                svg: `<svg width="130" height="85" viewBox="0 0 130 85"><rect x="15" y="10" width="75" height="32" rx="3" fill="#fed7aa" stroke="#ea580c"/><text x="22" y="30" font-size="11" font-weight="bold" fill="#9a3412">Rp 5.000</text><rect x="35" y="35" width="75" height="32" rx="3" fill="#e2e8f0" stroke="#475569"/><text x="42" y="55" font-size="11" font-weight="bold" fill="#1e293b">Rp 1.000</text><circle cx="28" cy="68" r="11" fill="#cbd5e1" stroke="#475569"/><text x="20" y="71" font-size="8" font-weight="bold">500</text></svg>`,
+                keywords: ["six thousand five hundred", "six thousand and five hundred"]
+            },
+            { no: 22, text: "I have ..I will go to the dentist (Saya terkena ... Saya harus pergi ke dokter gigi)", keywords: ["toothache", "a toothache"] },
+            {
+                no: 23,
+                text: "She is ....",
+                svg: `<svg width="95" height="85" viewBox="0 0 95 85"><circle cx="45" cy="35" r="16" fill="#fde68a"/><path d="M28 32 Q45 12 62 32" fill="#1e293b"/><path d="M52 42 L72 36 M52 46 L74 46 M52 50 L70 55" stroke="#38bdf8" stroke-width="2"/></svg>`,
+                keywords: ["cough", "coughing", "having a cough"]
+            },
+            {
+                no: 24,
+                text: "Sintia is wearing ....",
+                svg: `<svg width="95" height="90" viewBox="0 0 95 90"><circle cx="47" cy="20" r="12" fill="#fde68a"/><path d="M35 20 L30 35 M59 20 L64 35" stroke="#1e293b" stroke-width="4"/><path d="M35 34 L59 34 L66 72 L28 72 Z" fill="#ec4899"/></svg>`,
+                keywords: ["a dress", "dress"]
+            },
+            { no: 25, text: "When you go to school you must wear a ..... (Ketika kamu pergi ke sekolah kamu harus memakai ...)", keywords: ["uniform", "school uniform"] }
+        ];
+
+        const essayQuestions = [
+            { no: 26, text: "Sarah accidentally put too much salt in the soup. What is the taste of the soup now?", keywords: ["salty"] },
+            {
+                no: 27,
+                text: "It is a bottle a water?",
+                svg: `<svg width="80" height="85" viewBox="0 0 80 85"><polygon points="22,18 58,18 52,75 28,75" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/><polygon points="24,30 56,30 52,75 28,75" fill="#38bdf8"/></svg>`,
+                keywords: ["no", "glass"]
+            },
+            {
+                no: 28,
+                text: "How much is a bowl a bakso?",
+                svg: `<svg width="110" height="85" viewBox="0 0 110 85"><path d="M20 30 Q20 55 55 55 Q90 55 90 30 Z" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/><circle cx="45" cy="30" r="8" fill="#9ca3af"/><circle cx="63" cy="30" r="8" fill="#9ca3af"/><rect x="25" y="60" width="60" height="18" rx="4" fill="#1e293b"/><text x="31" y="73" font-size="10" font-weight="bold" fill="#fff">Rp10.000</text></svg>`,
+                keywords: ["ten thousand"]
+            },
+            { no: 29, text: "Clara has a toothache. Which part of her body hurts?", keywords: ["tooth", "teeth"] },
+            {
+                no: 30,
+                text: "Is Kevin wearing a pair of shorts?",
+                svg: `<svg width="95" height="95" viewBox="0 0 95 95"><circle cx="47" cy="18" r="11" fill="#fde68a"/><rect x="35" y="31" width="24" height="24" fill="#3b82f6"/><path d="M35 55 L59 55 L62 72 L49 72 L47 62 L45 72 L32 72 Z" fill="#1e293b"/></svg>`,
+                keywords: ["yes"]
+            }
+        ];
+
+        // SIMPAN PILIHAN GANDA DALAM OBJEK JS AGAR 100% TERBACA DI SEMUA HP
+        let selectedMC = {};
+
+        function renderQuestions() {
+            const mcDiv = document.getElementById("mcContainer");
+            let mcHtml = "";
+            mcQuestions.forEach(q => {
+                let optsHtml = "";
+                for (const [key, val] of Object.entries(q.options)) {
+                    optsHtml += `
+                        <div class="option-item" id="opt_${q.no}_${key}" onclick="chooseMC(${q.no}, '${key}')">
+                            <div class="option-circle"></div>
+                            <span><strong>${key}.</strong> ${val}</span>
+                        </div>
+                    `;
+                }
+                mcHtml += `
+                    <div class="question-card">
+                        <span class="q-number">Soal No. ${q.no}</span>
+                        ${q.svg ? `<div class="q-image">${q.svg}</div>` : ""}
+                        <div class="q-text">${q.text}</div>
+                        <div class="options-list">${optsHtml}</div>
+                    </div>
+                `;
+            });
+            mcDiv.innerHTML = mcHtml;
+
+            const shortDiv = document.getElementById("shortContainer");
+            let shortHtml = "";
+            shortQuestions.forEach(q => {
+                shortHtml += `
+                    <div class="question-card">
+                        <span class="q-number">Soal No. ${q.no}</span>
+                        ${q.svg ? `<div class="q-image">${q.svg}</div>` : ""}
+                        <div class="q-text">${q.text}</div>
+                        <input type="text" id="short_${q.no}" class="input-short" placeholder="Ketik jawaban singkat di sini..." autocomplete="off">
+                    </div>
+                `;
+            });
+            shortDiv.innerHTML = shortHtml;
+
+            const essayDiv = document.getElementById("essayContainer");
+            let essayHtml = "";
+            essayQuestions.forEach(q => {
+                essayHtml += `
+                    <div class="question-card">
+                        <span class="q-number">Soal No. ${q.no}</span>
+                        ${q.svg ? `<div class="q-image">${q.svg}</div>` : ""}
+                        <div class="q-text">${q.text}</div>
+                        <textarea id="essay_${q.no}" class="input-essay" placeholder="Tuliskan jawaban lengkap di sini..."></textarea>
+                    </div>
+                `;
+            });
+            essayDiv.innerHTML = essayHtml;
+        }
+
+        function chooseMC(qNo, key) {
+            selectedMC[qNo] = key;
+            ['A', 'B', 'C', 'D'].forEach(opt => {
+                const el = document.getElementById(`opt_${qNo}_${opt}`);
+                if (el) {
+                    if (opt === key) el.classList.add('selected');
+                    else el.classList.remove('selected');
+                }
+            });
+        }
+
+        let timerInterval;
+        let timeLeft = 90 * 60;
+        let currentStudent = { name: "", absen: "" };
+
+        document.getElementById("btnStartExam").addEventListener("click", function() {
+            const nameInput = document.getElementById("studentName").value.trim();
+            const absenInput = document.getElementById("studentAbsen").value.trim();
+
+            if (!nameInput) {
+                alert("Silakan isi Nama Lengkap terlebih dahulu!");
+                document.getElementById("studentName").focus();
+                return;
+            }
+            if (!absenInput) {
+                alert("Silakan isi Nomor Absen terlebih dahulu!");
+                document.getElementById("studentAbsen").focus();
+                return;
+            }
+
+            currentStudent = { name: nameInput, absen: absenInput };
+            document.getElementById("displayStudentName").textContent = nameInput;
+            document.getElementById("displayStudentAbsen").textContent = absenInput;
+
+            document.getElementById("loginScreen").classList.add("hidden");
+            document.getElementById("mainBanner").classList.add("hidden");
+            document.getElementById("examStickyHeader").classList.remove("hidden");
+            document.getElementById("examScreen").classList.remove("hidden");
+
+            window.scrollTo(0, 0);
+            startTimer();
+        });
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                document.getElementById("timerDisplay").textContent = 
+                    `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    alert("Waktu pengerjaan 90 menit telah habis! Jawaban akan dikirim otomatis.");
+                    submitExam();
+                }
+            }, 1000);
+        }
+
+        document.getElementById("submitBtn").addEventListener("click", function() {
+            if (confirm("Apakah Anda yakin ingin mengirim jawaban sekarang?")) {
+                submitExam();
+            }
+        });
+
+        async function submitExam() {
+            clearInterval(timerInterval);
+            const submitBtn = document.getElementById("submitBtn");
+            submitBtn.disabled = true;
+            submitBtn.textContent = "SEDANG MENGIRIM JAWABAN...";
+
+            let studentAnswers = {};
+
+            // 1. Pilihan Ganda
+            let scoreMC = 0;
+            mcQuestions.forEach(q => {
+                const chosenKey = selectedMC[q.no];
+                if (chosenKey) {
+                    studentAnswers["no_" + q.no] = `${chosenKey} (${q.options[chosenKey]})`;
+                    if (chosenKey === q.answer) scoreMC += 1;
+                } else {
+                    studentAnswers["no_" + q.no] = "(Kosong)";
+                }
+            });
+
+            // 2. Isian Singkat
+            let scoreShort = 0;
+            shortQuestions.forEach(q => {
+                const rawAns = document.getElementById(`short_${q.no}`).value.trim();
+                const ansLower = rawAns.toLowerCase();
+                studentAnswers["no_" + q.no] = rawAns !== "" ? rawAns : "(Kosong)";
+
+                if (ansLower === "") {
+                    scoreShort += 0;
+                } else {
+                    const isCorrect = q.keywords.some(kw => ansLower.includes(kw.toLowerCase()));
+                    scoreShort += isCorrect ? 3.5 : 0.5;
+                }
+            });
+
+            // 3. Uraian
+            let scoreEssay = 0;
+            essayQuestions.forEach(q => {
+                const rawAns = document.getElementById(`essay_${q.no}`).value.trim();
+                const ansLower = rawAns.toLowerCase();
+                studentAnswers["no_" + q.no] = rawAns !== "" ? rawAns : "(Kosong)";
+
+                if (ansLower === "") {
+                    scoreEssay += 1;
+                } else {
+                    const isCorrect = q.keywords.some(kw => ansLower.includes(kw.toLowerCase()));
+                    scoreEssay += isCorrect ? 10 : 1;
+                }
+            });
+
+            const totalScore = scoreMC + scoreShort + scoreEssay;
+            const payload = {
+                absen: currentStudent.absen,
+                name: currentStudent.name,
+                scoreMC: scoreMC,
+                scoreShort: scoreShort,
+                scoreEssay: scoreEssay,
+                totalScore: totalScore,
+                timestamp: new Date().toLocaleString("id-ID"),
+                answers: studentAnswers
+            };
+
+            try {
+                const records = JSON.parse(localStorage.getItem("sas_gajah1_inggris_v") || "[]");
+                records.push(payload);
+                localStorage.setItem("sas_gajah1_inggris_v", JSON.stringify(records));
+            } catch (e) {}
+
+            document.getElementById("examStickyHeader").classList.add("hidden");
+            document.getElementById("examScreen").classList.add("hidden");
+            document.getElementById("mainBanner").classList.remove("hidden");
+            document.getElementById("finishScreen").classList.remove("hidden");
+
+            document.getElementById("finishName").textContent = currentStudent.name;
+            document.getElementById("finishAbsen").textContent = currentStudent.absen;
+            window.scrollTo(0, 0);
+
+            const statusEl = document.getElementById("sheetStatus");
+            try {
+                await fetch(GOOGLE_SCRIPT_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify(payload)
+                });
+                statusEl.textContent = "Terkirim ke Google Sheets Guru ✓";
+                statusEl.style.color = "var(--success)";
+            } catch (error) {
+                statusEl.textContent = "Tersimpan di Cadangan Lokal HP";
+                statusEl.style.color = "var(--warning)";
+            }
+        }
+
+        // PANEL REKAP GURU
+        function openTeacherLogin() {
+            const pin = prompt("Masukkan PIN Guru (Default: 1234):");
+            if (pin === "1234") {
+                loadTeacherTable();
+                document.getElementById("loginScreen").classList.add("hidden");
+                document.getElementById("finishScreen").classList.add("hidden");
+                document.getElementById("teacherPanel").classList.remove("hidden");
+            } else if (pin !== null) {
+                alert("PIN salah!");
+            }
+        }
+
+        function closeTeacherPanel() {
+            document.getElementById("teacherPanel").classList.add("hidden");
+            document.getElementById("loginScreen").classList.remove("hidden");
+        }
+
+        function loadTeacherTable() {
+            const records = JSON.parse(localStorage.getItem("sas_gajah1_inggris_v") || "[]");
+            const thead = document.getElementById("teacherTableHead");
+            const tbody = document.getElementById("teacherTableBody");
+
+            let headHtml = `<th>No</th><th>Absen</th><th>Nama Siswa</th><th>Skor PG</th><th>Skor Isian</th><th>Skor Uraian</th><th>Nilai Akhir</th><th>Waktu</th>`;
+            for (let i = 1; i <= 30; i++) headHtml += `<th>No.${i}</th>`;
+            thead.innerHTML = headHtml;
+            tbody.innerHTML = "";
+
+            if (records.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="38" style="text-align:center;">Belum ada data di perangkat ini.</td></tr>`;
+                return;
+            }
+
+            records.forEach((r, idx) => {
+                let rowHtml = `
+                    <tr>
+                        <td>${idx + 1}</td>
+                        <td>${r.absen}</td>
+                        <td><strong>${r.name}</strong></td>
+                        <td>${r.scoreMC}</td>
+                        <td>${r.scoreShort}</td>
+                        <td>${r.scoreEssay}</td>
+                        <td><strong>${r.totalScore}</strong></td>
+                        <td>${r.timestamp}</td>
+                `;
+                for (let i = 1; i <= 30; i++) {
+                    const ansText = r.answers ? (r.answers["no_" + i] || "-") : "-";
+                    rowHtml += `<td>${ansText}</td>`;
+                }
+                rowHtml += `</tr>`;
+                tbody.innerHTML += rowHtml;
+            });
+        }
+
+        function exportCSV() {
+            const records = JSON.parse(localStorage.getItem("sas_gajah1_inggris_v") || "[]");
+            if (records.length === 0) {
+                alert("Tidak ada data untuk diunduh.");
+                return;
+            }
+            let headers = ["No", "No Absen", "Nama Siswa", "Skor PG", "Skor Isian", "Skor Uraian", "Nilai Akhir", "Waktu Selesai"];
+            for (let i = 1; i <= 30; i++) headers.push("No. " + i);
+            let csv = headers.join(",") + "\n";
+
+            records.forEach((r, idx) => {
+                let row = [idx + 1, `"${r.absen}"`, `"${r.name}"`, r.scoreMC, r.scoreShort, r.scoreEssay, r.totalScore, `"${r.timestamp}"`];
+                for (let i = 1; i <= 30; i++) {
+                    const val = r.answers ? (r.answers["no_" + i] || "-") : "-";
+                    row.push(`"${val.replace(/"/g, '""')}"`);
+                }
+                csv += row.join(",") + "\n";
+            });
+
+            const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "Rekap_Lengkap_SAS_Bahasa_Inggris_Kelas5_SDN_Gajah_1.csv";
+            a.click();
+        }
+
+        function clearRecords() {
+            if (confirm("Hapus seluruh riwayat cadangan lokal di HP ini?")) {
+                localStorage.removeItem("sas_gajah1_inggris_v");
+                loadTeacherTable();
+            }
+        }
+
+        renderQuestions();
+    </script>
+</body>
+</html>
